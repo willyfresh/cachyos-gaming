@@ -54,6 +54,14 @@ That installs `packages/extra.txt` (CachyOS/Arch repos) and `packages/aur.txt` (
 
 Repo packages go through pacman into `packages/extra.txt`. Anything not in a sync database is treated as AUR, installed with paru, and recorded in `packages/aur.txt`.
 
+**Grok Bot, when the AUR package is behind:** put the RPM in `~/Downloads` and run
+
+```bash
+./scripts/install-grok-bot-rpm.sh
+```
+
+That builds `grok-bot-bin` from the RPM and installs it with pacman. The AUR tray wrapper is left out, because current Grok Bot already adds its own icon. paru replaces that build once the AUR version is newer.
+
 **Edit configs:** change files under `configs/`. The linked ones are live. Commit when it feels right.
 
 **Wallpapers:** Super+Shift+Return opens a file chooser in

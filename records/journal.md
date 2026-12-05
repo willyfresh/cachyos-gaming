@@ -185,3 +185,15 @@ Chrome webapp. GNU Stow was considered and left as a note in
 - requested: lmms
 - repos (pacman): lmms
 - AUR (paru): (none)
+
+## 2026-12-01 — updated grok-bot from RPM
+
+- rpm: /home/willyfresh/Downloads/grok-bot-1.4.0-1.x86_64.rpm
+- package: grok-bot-bin 1.3.0-1 -> 1.4.0-1
+- built with scripts/install-grok-bot-rpm.sh (AUR package was behind this RPM)
+
+## 2026-12-01 — updated grok-bot from RPM
+
+- rpm: /home/willyfresh/Downloads/grok-bot-1.4.0-1.x86_64.rpm
+- package: grok-bot-bin 1.4.0-1 -> 1.4.0-1
+- left out the AUR linux-tray.cjs wrapper; this Grok Bot registers its own tray icon

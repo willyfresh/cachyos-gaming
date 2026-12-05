@@ -52,6 +52,7 @@ Super+E|Files|-M logo -k e -m logo
 Super+F|Maximize, keep the gaps|-M logo -k f -m logo
 Super+L|Lock screen|-M logo -k l -m logo
 Super+M|Maximize, keep the gaps|-M logo -k m -m logo
+Super+O|Obsidian|-M logo -k o -m logo
 Super+Q|Close window|-M logo -k q -m logo
 Super+T|Float or tile|-M logo -k t -m logo
 Super+U|Update list|-M logo -k u -m logo
@@ -100,7 +101,6 @@ Super+Shift+L|Maps|-M logo -M shift -k l -m shift -m logo
 Super+Shift+M|Messages|-M logo -M shift -k m -m shift -m logo
 Super+Shift+N|Feedly|-M logo -M shift -k n -m shift -m logo
 Super+Shift+O|LibreOffice|-M logo -M shift -k o -m shift -m logo
-Super+Shift+Ctrl+O|Obsidian|-M logo -M shift -M ctrl -k o -m ctrl -m shift -m logo
 Super+Shift+P|Google Photos|-M logo -M shift -k p -m shift -m logo
 Super+Shift+Ctrl+P|GIMP|-M logo -M shift -M ctrl -k p -m ctrl -m shift -m logo
 Super+Shift+S|Steam|-M logo -M shift -k s -m shift -m logo

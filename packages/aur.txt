@@ -6,6 +6,8 @@
 google-chrome
 # Official Microsoft build. The repo package `code` is Code OSS.
 visual-studio-code-bin
+# Upstream ships an RPM before this AUR package moves.
+# ./scripts/install-grok-bot-rpm.sh installs that RPM as grok-bot-bin.
 grok-bot-bin
 dropbox
 

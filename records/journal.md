@@ -64,8 +64,12 @@ Yazi drops the `x-` prefix, so its opener matches `application/kdenlive`
 and `*.kdenlive`.
 O on audio also lists Audacity.
 
-A link from another app opens in the running Chrome, and that window
-is focused. `configs/hyprland-mimeapps.list` sends http and https to
+A link from another app opens as a tab in the Chrome window already
+open, and that window is focused. The webapp profile's ordinary window
+counts, because it uses class `google-chrome`. Its app windows do not.
+A default-profile Chrome wins when both are open. The link names that
+window's user-data-dir, or Chrome starts a second window.
+`configs/hyprland-mimeapps.list` sends http and https to
 `launch-browser.sh`. The browser named in `mimeapps.list` stays
 `google-chrome.desktop`, which Chrome and the webapp launcher read.
 `chrome-flags.conf` skips the default-browser bar.

@@ -42,8 +42,16 @@ case "$(basename "$bin")" in
   *) class_rx="^$(basename "$bin")$" ;;
 esac
 
-window_address() {
-  CLASS_RX="$class_rx" python3 - <<'PY' || true
+# An ordinary window in the webapp profile uses the same class as the
+# default browser. A URL joins that window only when it names the same
+# user-data-dir. App windows are a different class and are not the target.
+# A default-profile window wins when both are open.
+webapp_dir="${BORG_CHROME_WEBAPP_DIR:-$HOME/.local/share/borg/chrome-webapps}"
+
+# Three lines: window address, user-data-dir, profile-directory.
+# The last two are empty for the default profile. No match prints nothing.
+window_target() {
+  CLASS_RX="$class_rx" WEBAPP_DIR="$webapp_dir" python3 - <<'PY' || true
 import json, os, re, subprocess, sys
 
 try:
@@ -52,14 +60,50 @@ try:
 except (OSError, subprocess.CalledProcessError, json.JSONDecodeError, re.error):
     sys.exit(1)
 
-matches = [w for w in windows if rx.fullmatch(w.get("class") or "")]
-if not matches:
+webapp = os.environ.get("WEBAPP_DIR", "")
+
+def cmdline(pid):
+    if not isinstance(pid, int) or pid <= 0:
+        return []
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as fh:
+            raw = fh.read()
+    except OSError:
+        return []
+    return [part.decode(errors="replace") for part in raw.split(b"\0") if part]
+
+def flag(parts, name):
+    # Chrome rewrites its command line into one string, so the flag is
+    # not always its own argument.
+    blob = " ".join(parts)
+    prefix = name + "="
+    start = blob.find(prefix)
+    if start < 0:
+        return ""
+    rest = blob[start + len(prefix):]
+    return rest.split(" ", 1)[0]
+
+found = []
+for window in windows:
+    if not rx.fullmatch(window.get("class") or ""):
+        continue
+    parts = cmdline(window.get("pid"))
+    blob = " ".join(parts)
+    found.append((window, parts, bool(webapp) and webapp in blob))
+
+if not found:
     sys.exit(1)
-matches.sort(key=lambda w: w.get("focusHistoryID") if isinstance(w.get("focusHistoryID"), int) else 10**9)
-address = matches[0].get("address") or ""
+
+default = [item for item in found if not item[2]]
+pool = default or found
+pool.sort(key=lambda item: item[0].get("focusHistoryID") if isinstance(item[0].get("focusHistoryID"), int) else 10**9)
+window, parts, _webapp = pool[0]
+address = window.get("address") or ""
 if not address:
     sys.exit(1)
 print(address)
+print(flag(parts, "--user-data-dir"))
+print(flag(parts, "--profile-directory"))
 PY
 }
 
@@ -69,21 +113,40 @@ focus_address() {
   hyprctl dispatch "hl.dsp.focus({ window = \"address:${address}\" })" >/dev/null
 }
 
-# The window Chrome already has is the one that receives the tab.
-# Wait for that handoff, then focus it. A cold start keeps running, so
-# detach that one and focus the window once it maps.
-existing="$(window_address)"
+# Same user-data-dir as the open window, so Chrome adds a tab there
+# instead of starting another window. A cold start has no directory yet.
+launch_url() {
+  local -a extra=()
+  [[ -n $data_dir ]] && extra+=("--user-data-dir=$data_dir")
+  [[ -n $profile_dir ]] && extra+=("--profile-directory=$profile_dir")
+  setsid -f "$bin" "${extra[@]}" "$@" >/dev/null 2>&1 || true
+}
+
+read_target() {
+  local target="$1"
+  existing="$(printf '%s\n' "$target" | sed -n '1p')"
+  data_dir="$(printf '%s\n' "$target" | sed -n '2p')"
+  profile_dir="$(printf '%s\n' "$target" | sed -n '3p')"
+}
+
+existing=""
+data_dir=""
+profile_dir=""
+read_target "$(window_target)"
+
+# The open Chrome takes the URL and the helper exits. Focus that window.
+# A cold start keeps running. Focus its window once it maps.
 if [[ -n $existing ]]; then
   if (($#)); then
-    timeout 5 "$bin" "$@" >/dev/null 2>&1 || true
+    launch_url "$@"
   fi
-  focus_address "$(window_address)" || focus_address "$existing" || true
+  focus_address "$existing" || true
   exit 0
 fi
 
-setsid -f "$bin" "$@" >/dev/null 2>&1 || true
+launch_url "$@"
 for _ in $(seq 1 60); do
-  existing="$(window_address)"
+  read_target "$(window_target)"
   if [[ -n $existing ]]; then
     focus_address "$existing" || true
     exit 0

@@ -38,8 +38,60 @@ hl.bind(modshi .. " + mouse_up", hs.dsp.window.move({ workspace = "-1", follow =
 -- Super+Up/Down moves focus. Hyprland wraps at the edge, so a second
 -- window would bounce forever. A window counts as further up or down
 -- only when its center is that way. The top window's Up, and the
--- bottom window's Down, go to the previous or next occupied workspace
--- on this screen. Left and right stay on this workspace.
+-- bottom window's Down, focus the previous or next occupied workspace
+-- on this screen. Empty numbers are skipped. Up from the first wraps
+-- to the last, and Down from the last wraps to the first. Left and
+-- right stay on this workspace.
+local function occupied_workspace_ids(monitor)
+	local range = hs.MonitorRange:new(monitor)
+	local ids = {}
+	local seen = {}
+	local list = hl.get_workspaces() or {}
+	for i = 1, #list do
+		local ws = list[i]
+		if ws and range:contains(ws.id) and not ws.special and (ws.windows or 0) > 0 then
+			if not seen[ws.id] then
+				seen[ws.id] = true
+				ids[#ids + 1] = ws.id
+			end
+		end
+	end
+	local current = monitor.active_workspace and monitor.active_workspace.id
+	if current and range:contains(current) and not seen[current] then
+		ids[#ids + 1] = current
+	end
+	table.sort(ids)
+	return ids
+end
+
+local function wrapped_occupied_workspace(direction)
+	local monitor = hl.get_active_monitor()
+	if monitor == nil or monitor.active_workspace == nil then
+		return nil
+	end
+	local ids = occupied_workspace_ids(monitor)
+	local current = monitor.active_workspace.id
+	local index = nil
+	for i, id in ipairs(ids) do
+		if id == current then
+			index = i
+			break
+		end
+	end
+	if index == nil or #ids < 2 then
+		return nil
+	end
+	if direction == "up" then
+		if index == 1 then
+			return ids[#ids]
+		end
+		return ids[index - 1]
+	end
+	if index == #ids then
+		return ids[1]
+	end
+	return ids[index + 1]
+end
 local function window_center(window)
 	local at = window.at
 	local size = window.size
@@ -77,7 +129,7 @@ local function has_window_that_way(active, direction)
 	return false
 end
 
-local function focus_or_workspace(direction, workspace_sel)
+local function focus_or_workspace(direction)
 	return function()
 		local ws = hl.get_active_workspace()
 		if ws and ws.special then
@@ -88,18 +140,21 @@ local function focus_or_workspace(direction, workspace_sel)
 			hl.dispatch(hl.dsp.focus({ direction = direction }))
 			return
 		end
-		hs.dsp.focus({ workspace = workspace_sel })()
+		local target = wrapped_occupied_workspace(direction)
+		if target == nil then
+			return
+		end
+		hs.dsp.focus({ workspace = target })()
 	end
 end
 
-hl.bind(mod .. " + up", focus_or_workspace("up", "e-1"))
-hl.bind(mod .. " + down", focus_or_workspace("down", "e+1"))
+hl.bind(mod .. " + up", focus_or_workspace("up"))
+hl.bind(mod .. " + down", focus_or_workspace("down"))
 
 -- Super+Shift+Up/Down moves the window that way. At the top or bottom
 -- window it carries the window one workspace number on this screen.
 -- That number can be empty. The step stops at 1 and at 10.
--- "+1" and "-1" are hyprsplit's neighboring numbers. "e+1" would
--- skip any number that has no windows.
+-- "+1" and "-1" are hyprsplit's neighboring numbers.
 local function move_or_workspace(direction, workspace_sel)
 	return function()
 		local ws = hl.get_active_workspace()

@@ -39,8 +39,8 @@ Super+Shift+scroll down|Move the window to the next workspace, even if empty|-
 Super+Shift+scroll up|Move the window to the previous workspace, even if empty|-
 Super+Left|Focus left|-M logo -k Left -m logo
 Super+Right|Focus right|-M logo -k Right -m logo
-Super+Up|Focus up. At the top window, previous workspace|-M logo -k Up -m logo
-Super+Down|Focus down. At the bottom window, next workspace|-M logo -k Down -m logo
+Super+Up|Focus up. At the top window, previous occupied workspace. Wraps to the last|-M logo -k Up -m logo
+Super+Down|Focus down. At the bottom window, next occupied workspace. Wraps to the first|-M logo -k Down -m logo
 Super+Ctrl+Left|Previous workspace on every screen|-M logo -M ctrl -k Left -m ctrl -m logo
 Super+Ctrl+Right|Next workspace on every screen|-M logo -M ctrl -k Right -m ctrl -m logo
 Super+Ctrl+Up|Previous occupied workspace on every screen|-M logo -M ctrl -k Up -m ctrl -m logo

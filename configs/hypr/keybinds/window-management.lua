@@ -5,9 +5,10 @@ local modshi = shared.modshi
 
 -- Dwindle. Super+F keeps the gaps (maximize). Super+Ctrl+F2 covers
 -- the screen. Super+Up/Down and Super+Shift+Up/Down are bound in
--- keybinds.workspaces. At the edge, Up/Down go to an occupied workspace.
--- Shift+Up/Down carry the window onto the neighboring number,
--- including an empty one.
+-- keybinds.workspaces. At the edge, Up/Down focus the previous or next
+-- occupied workspace on this screen, wrapping at the ends. Shift+Up/Down
+-- carry the window onto the neighboring number, including an empty one.
+-- That step stops at 1 and at 10.
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))

@@ -201,10 +201,12 @@ Super+E files, Super+L lock, Super+V clipboard, Super+Q close
 ## Arrows
 
 Novalis: Super focuses, and Up/Down at the edge change to the previous
-or next occupied workspace on this screen. Shift moves, and Shift+Up/Down
-at the edge carry the window onto the neighboring workspace number,
-including an empty one. The step stops at 1 and at 10. Left and right
-stay on this workspace. Ctrl+Left and Ctrl+Right move every screen to
+or next occupied workspace on this screen. Empty numbers are skipped.
+Up from the first wraps to the last occupied workspace, and Down from
+the last wraps to the first. Shift moves, and Shift+Up/Down at the edge
+carry the window onto the neighboring workspace number, including an
+empty one. That step stops at 1 and at 10. Left and right stay on this
+workspace. Ctrl+Left and Ctrl+Right move every screen to
 the previous or next workspace number, including an empty one, and stop
 at 1 and at 10. Ctrl+Up and Ctrl+Down do the same and skip empty
 workspaces. Ctrl+1 through Ctrl+0 move every screen to that number
@@ -216,8 +218,8 @@ numbered desk, Ctrl = swap on this desk.
 | Key | Windows | Novalis | Delorean |
 |-----|---------|------|----------|
 | Super+Left/Right | Snap half-screen | Focus that way | Focus, then occupied desk |
-| Super+Up | Maximize | Focus up, or previous occupied workspace | Focus, then occupied desk |
-| Super+Down | Restore / minimize | Focus down, or next occupied workspace | Focus, then occupied desk |
+| Super+Up | Maximize | Focus up, or previous occupied workspace, wrapping | Focus, then occupied desk |
+| Super+Down | Restore / minimize | Focus down, or next occupied workspace, wrapping | Focus, then occupied desk |
 | Super+Shift+Left/Right | Move window to monitor | Move the window that way | Move window to adjacent desk 1–10 |
 | Super+Shift+Up/Down | Maximize / restore vertically | Move that way, or onto the neighboring workspace | Move window to adjacent desk 1–10 |
 | Super+Ctrl+arrows | Switch virtual desktop (L/R) | Every screen. Left/Right include empty. Up/Down skip empty | Swap with neighbor |

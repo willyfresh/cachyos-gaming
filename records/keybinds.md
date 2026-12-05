@@ -98,9 +98,8 @@ Super+E files, Super+L lock, Super+V clipboard, Super+Q close
 | Super+Shift+N | — | Feedly | Neovim |
 | Super+Ctrl+N | — | — | Toggle nightlight |
 | **O** | | | |
-| Super+O | Lock screen rotation | — | LibreOffice |
+| Super+O | Lock screen rotation | Obsidian | LibreOffice |
 | Super+Shift+O | — | LibreOffice | Pop window out (float and pin) |
-| Super+Shift+Ctrl+O | — | Obsidian | — |
 | Super+Ctrl+O | — | — | Toggle menu bar |
 | **P** | | | |
 | Super+P | Project / displays | — | Pseudo (dwindle stretch) |

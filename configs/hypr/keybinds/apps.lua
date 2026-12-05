@@ -43,8 +43,8 @@ hl.bind(modshi .. " + M", hl.dsp.exec_cmd(bin .. [[/launch-webapp.sh --focus 'ch
 
 hl.bind(modshi .. " + N", hl.dsp.exec_cmd(bin .. [[/launch-webapp.sh --focus 'chrome-feedly.com.*Default' 'https://feedly.com/i/my']]))
 
+hl.bind(mod .. " + O", hl.dsp.exec_cmd(bin .. [[/launch-app.sh '^(obsidian|md\.obsidian\.Obsidian)$' setsid obsidian]]))
 hl.bind(modshi .. " + O", hl.dsp.exec_cmd(bin .. [[/launch-app.sh '^(libreoffice|soffice)' setsid libreoffice]]))
-hl.bind(modshi .. " + CTRL + O", hl.dsp.exec_cmd(bin .. "/launch-app.sh obsidian setsid obsidian"))
 
 hl.bind(modshi .. " + P", hl.dsp.exec_cmd(bin .. [[/launch-webapp.sh --focus 'chrome-photos.google.com.*Default' 'https://photos.google.com/']]))
 hl.bind(modshi .. " + CTRL + P", hl.dsp.exec_cmd(bin .. [[/launch-app.sh '^gimp' setsid gimp]]))

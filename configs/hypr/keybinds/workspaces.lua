@@ -24,12 +24,7 @@ end
 
 hl.bind(modshi .. " + TAB", hs.dsp.focus({ workspace = "e-1" }))
 
--- Super+scroll changes workspace on this screen. Wheel down is the
--- next occupied workspace. Wheel up is the previous one. Empty
--- numbers are skipped. The step stops at the first and the last.
-hl.bind(mod .. " + mouse_down", hs.dsp.focus({ workspace = "e+1" }))
-hl.bind(mod .. " + mouse_up", hs.dsp.focus({ workspace = "e-1" }))
-
+-- Super+scroll is bound below, once the occupied-workspace wrap exists.
 -- Super+Shift+scroll moves the window one number on this screen and
 -- follows it. The number can be empty. The step stops at 1 and at 10.
 hl.bind(modshi .. " + mouse_down", hs.dsp.window.move({ workspace = "+1", follow = true }))
@@ -92,6 +87,28 @@ local function wrapped_occupied_workspace(direction)
 	end
 	return ids[index + 1]
 end
+
+-- Super+scroll changes workspace on this screen. Wheel down is the
+-- next occupied workspace. Wheel up is the previous one. Empty
+-- numbers are skipped. Down from the last wraps to the first, and
+-- up from the first wraps to the last.
+local function focus_wrapped(direction)
+	return function()
+		local ws = hl.get_active_workspace()
+		if ws and ws.special then
+			return
+		end
+		local target = wrapped_occupied_workspace(direction)
+		if target == nil then
+			return
+		end
+		hs.dsp.focus({ workspace = target })()
+	end
+end
+
+hl.bind(mod .. " + mouse_down", focus_wrapped("down"))
+hl.bind(mod .. " + mouse_up", focus_wrapped("up"))
+
 local function window_center(window)
 	local at = window.at
 	local size = window.size

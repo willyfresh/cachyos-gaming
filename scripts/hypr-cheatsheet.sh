@@ -33,8 +33,8 @@ Crop|Screenshot a region|-k Print
 Shift+Crop|Screenshot the window|-M shift -k Print -m shift
 Ctrl+Shift+Crop|Screenshot both screens|-M ctrl -M shift -k Print -m shift -m ctrl
 
-Super+scroll down|Next occupied workspace on this screen|-
-Super+scroll up|Previous occupied workspace on this screen|-
+Super+scroll down|Next occupied workspace on this screen. Wraps to the first|-
+Super+scroll up|Previous occupied workspace on this screen. Wraps to the last|-
 Super+Shift+scroll down|Move the window to the next workspace, even if empty|-
 Super+Shift+scroll up|Move the window to the previous workspace, even if empty|-
 Super+Left|Focus left|-M logo -k Left -m logo

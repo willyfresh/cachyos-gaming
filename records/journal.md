@@ -106,7 +106,8 @@ or next workspace number, including an empty one, and stop at 1 and at
 no windows. Super+Ctrl+1 through Super+Ctrl+0 moves every screen to that
 number together. 0 is 10. Super+number still follows the focused screen only.
 Super+scroll changes to the next or previous occupied workspace on this
-screen. Super+Shift+scroll moves the focused window one workspace number
+screen. Wheel down from the last wraps to the first, and wheel up from
+the first wraps to the last. Super+Shift+scroll moves the focused window one workspace number
 on this screen, including an empty one, and follows it.
 Super+D opens the next empty number on the focused screen.
 Super+U opens the update list. Super+Shift+U focuses VLC, or starts it.

@@ -276,7 +276,7 @@ numbered desk, Ctrl = swap on this desk.
 | Super+Ctrl+Alt+Delete | — | — | Toggle laptop mirror |
 | Super+Left mouse | — | Move window | Drag window |
 | Super+Right mouse | — | Resize window | Resize window |
-| Super+scroll | — | Occupied workspace on this screen | Scroll workspaces |
+| Super+scroll | — | Occupied workspace on this screen, wrapping | Scroll workspaces |
 | Super+Shift+scroll | — | Move the window one number, including empty | — |
 | Super+Ctrl+Alt+scroll | — | — | — |
 | Print Screen | Snipping Tool | Region, copy and save | Screenshot |
